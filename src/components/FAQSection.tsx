@@ -1,4 +1,6 @@
 import React from "react";
+import { TbPlus } from "react-icons/tb";
+import { CONTACT } from "@/data/contact";
 
 const faqs = [
   {
@@ -23,43 +25,47 @@ const faqs = [
   },
 ];
 
-const FAQSection: React.FC = () => {
-  return (
-    <section
-      className="bg-slate-50 lg:pt-10 py-10 md:pb-16 lg:pb-24 font-sora"
-      aria-labelledby="faq-heading"
-    >
-      <div className="mx-auto max-w-screen-2xl px-4 lg:px-12">
-        <div className="mb-4 max-w-3xl md:mb-10 lg:mb-6">
-          <p className="text-[0.8rem] sm:text-sm font-bold text-primary-600">
-            Common project questions
-          </p>
-          <h2
-            id="faq-heading"
-            className="mt-2 text-[1.2rem] sm:text-[1.4rem] md:text-[1.6rem] lg:text-[1.8rem] font-extrabold tracking-tight text-slate-900 xl:text-[2rem]"
+const FAQSection: React.FC = () => (
+  <section id="faq" className="band bg-white" aria-labelledby="faq-heading">
+    <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="lg:col-span-4">
+        <h2 id="faq-heading" className="title">
+          Questions we hear before a project starts
+        </h2>
+        <p className="lead mt-5">
+          Something else on your mind? Write to{" "}
+          <a
+            href={`mailto:${CONTACT.email}`}
+            className="font-semibold text-primary-700 underline underline-offset-4"
           >
-            FAQs about building with APIHub
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {faqs.map((faq) => (
-            <article
-              key={faq.question}
-              className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:p-6"
-            >
-              <h3 className="text-[0.9rem] sm:text-base font-extrabold text-slate-900 lg:text-lg">
-                {faq.question}
-              </h3>
-              <p className="mt-3 text-[0.75rem] sm:text-[0.83rem] leading-relaxed text-slate-600 md:text-sm">
-                {faq.answer}
-              </p>
-            </article>
-          ))}
-        </div>
+            {CONTACT.email}
+          </a>
+          .
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <div className="border-b border-line lg:col-span-8">
+        {faqs.map((faq, i) => (
+          <details
+            key={faq.question}
+            open={i === 0}
+            className="faq-item border-t border-line"
+          >
+            <summary className="flex items-center justify-between gap-6 py-6 font-sora text-lg font-semibold leading-snug tracking-tight transition-colors hover:text-primary-700 lg:text-xl">
+              {faq.question}
+              <TbPlus
+                aria-hidden
+                className="faq-sign h-6 w-6 shrink-0 text-primary-600 transition-transform duration-300"
+              />
+            </summary>
+            <p className="max-w-[44rem] pb-7 pr-10 leading-relaxed text-body">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default FAQSection;

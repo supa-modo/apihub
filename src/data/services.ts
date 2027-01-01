@@ -1,7 +1,8 @@
-/** Shared catalog for Services grid and consultation booking dropdown - keep in sync */
+/** Shared catalog for Services section, navbar menu and consultation booking dropdown - keep in sync */
 export const SERVICES_CATALOG = [
   {
     title: "Web Platforms & Portals",
+    slug: "web-platforms",
     description:
       "Customer portals, admin dashboards, SaaS products, and internal business platforms built around your exact workflows, roles, approvals, and reporting needs.",
     deliverables: [
@@ -9,10 +10,10 @@ export const SERVICES_CATALOG = [
       "Workflow dashboards",
       "Role-based access and reporting",
     ],
-    accent: "from-primary-600/15 to-secondary-600/10",
   },
   {
     title: "Mobile Field Apps",
+    slug: "mobile-apps",
     description:
       "Mobile apps for teams, customers, agents, and field operations where speed, offline tolerance, clean UX, and reliable backend syncing matter.",
     deliverables: [
@@ -20,10 +21,10 @@ export const SERVICES_CATALOG = [
       "Offline-first data capture",
       "Push alerts and account actions",
     ],
-    accent: "from-secondary-600/15 to-primary-600/10",
   },
   {
     title: "API Architecture",
+    slug: "api-architecture",
     description:
       "Secure APIs that expose the right business capabilities to apps, partners, payments, CRMs, ERPs, and reporting tools without fragile shortcuts.",
     deliverables: [
@@ -31,10 +32,10 @@ export const SERVICES_CATALOG = [
       "OpenAPI documentation",
       "Authentication and rate limits",
     ],
-    accent: "from-primary-700/15 to-secondary-500/10",
   },
   {
     title: "Cloud, DevOps & Reliability",
+    slug: "cloud-devops",
     description:
       "Production cloud setups with CI/CD, observability, backups, uptime practices, and deployment workflows that keep your software dependable after launch.",
     deliverables: [
@@ -42,10 +43,10 @@ export const SERVICES_CATALOG = [
       "Monitoring and backups",
       "Cloud cost and uptime controls",
     ],
-    accent: "from-slate-700/10 to-primary-600/12",
   },
   {
     title: "System Integrations",
+    slug: "integrations",
     description:
       "Integrations that connect payments, accounting, CRM, ERP, SMS, email, insurance, banking, and partner systems while preserving clean audit trails.",
     deliverables: [
@@ -53,10 +54,10 @@ export const SERVICES_CATALOG = [
       "Data sync and reconciliation",
       "Webhook and job processing",
     ],
-    accent: "from-secondary-600/12 to-primary-700/10",
   },
   {
     title: "Fintech & Payment Automation",
+    slug: "payments",
     description:
       "Payment collection, disbursement, reconciliation, wallet, subscription, and finance workflows for businesses that cannot afford unclear money movement.",
     deliverables: [
@@ -64,7 +65,6 @@ export const SERVICES_CATALOG = [
       "Payment allocation logic",
       "Finance dashboards and exports",
     ],
-    accent: "from-primary-600/14 to-secondary-600/12",
   },
 ] as const;
 
@@ -72,3 +72,5 @@ export type ServiceTitle = (typeof SERVICES_CATALOG)[number]["title"];
 
 export const CONSULTATION_SERVICE_OPTIONS: readonly string[] =
   SERVICES_CATALOG.map((s) => s.title);
+
+export type ServiceSlug = (typeof SERVICES_CATALOG)[number]["slug"];

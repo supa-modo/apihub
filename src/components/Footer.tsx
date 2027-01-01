@@ -1,163 +1,153 @@
 import React from "react";
-import { FaLinkedin } from "react-icons/fa";
-import { SiGithub, SiX } from "react-icons/si";
-import { TbArrowRightToArc } from "react-icons/tb";
-import { useConsultationModal } from "@/context/ConsultationModalContext";
+import clsx from "clsx";
+import { TbArrowUp } from "react-icons/tb";
+import NairobiCard from "@/components/NairobiCard";
+import { INDUSTRIES, type IndustryId } from "@/data/industries";
+import { SERVICES_CATALOG } from "@/data/services";
 
-const Footer: React.FC = () => {
-  const { openModal } = useConsultationModal();
+type RouteLink = { label: string; href: string; onClick?: () => void };
 
-  return (
-    <footer className="font-sora relative overflow-hidden border-t border-dashed border-slate-200 bg-white pt-10 sm:pt-12 md:pt-14 lg:pt-20 pb-8">
-      <div
-        className="pointer-events-none absolute -left-24 top-16 h-64 w-64 rounded-full bg-linear-to-br from-primary-50 to-transparent blur-3xl opacity-90"
+const company: RouteLink[] = [
+  { label: "Consulting", href: "#consulting" },
+  { label: "Why APIHub", href: "#about" },
+  { label: "How we work", href: "#process" },
+  { label: "Common questions", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+];
+
+/** One branch of the link map: a station, its line, and a stop per link */
+const Route: React.FC<{
+  name: string;
+  links: RouteLink[];
+  line: string;
+  station: string;
+  className?: string;
+}> = ({ name, links, line, station, className }) => (
+  <nav aria-label={name} className={clsx("relative", className)}>
+    <div className="relative flex items-center gap-3.5">
+      <span
         aria-hidden
+        className={clsx(
+          "h-[18px] w-[18px] flex-none rounded-full border-4 bg-ink",
+          station,
+        )}
       />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-6 lg:px-12">
-        <div className="mb-16 flex flex-col md:flex-row gap-8 lg:gap-10">
-          {/* Brand */}
-          <div className="relative">
-            <img
-              src="/logo2.webp"
-              alt="APIHub Solutions"
-              className="mb-4 h-14 lg:h-16 -ml-2 w-auto"
+      <h2 className="font-sora text-lg font-semibold tracking-tight">{name}</h2>
+    </div>
+    <ul className="relative pt-2.5">
+      <span
+        aria-hidden
+        className={clsx("absolute bottom-[22px] left-2 top-0 w-0.5", line)}
+      />
+      {links.map((link) => (
+        <li key={link.label}>
+          <a
+            href={link.href}
+            onClick={link.onClick}
+            className="group relative flex min-h-11 items-center py-2 pl-8 text-[0.9375rem] leading-snug text-white/80 transition-colors hover:text-white"
+          >
+            <span
+              aria-hidden
+              className={clsx(
+                "absolute left-2 h-0.5 w-3.5 origin-left transition-transform duration-300 group-hover:scale-x-125",
+                line,
+              )}
             />
-            <p className="max-w-sm text-[0.75rem] sm:text-[0.85rem] md:text-sm leading-relaxed text-slate-600">
-              Engineering world-class digital systems for the next generation of
-              global businesses.
-            </p>
-            <div className=" flex items-center gap-2 md:order-2 mt-4">
-              <span className="font-sora text-[0.7rem] md:text-[0.83rem] lg:text-sm font-semibold text-secondary-600">
-                Follow Us:
-              </span>
-              <a
-                href="/"
-                className="rounded-full border border-slate-200 p-2.5 text-slate-500 transition-colors  hover:bg-primary-600 hover:text-white"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin className="h-4 w-4" />
-              </a>
-              <a
-                href="/"
-                className="rounded-full border border-slate-200 p-2.5 text-slate-500 transition-colors  hover:bg-primary-600 hover:text-white"
-                aria-label="GitHub"
-              >
-                <SiGithub className="h-4 w-4" />
-              </a>
-              <a
-                href="/"
-                className="rounded-full border border-slate-200 p-2.5 text-slate-500 transition-colors  hover:bg-primary-600 hover:text-white"
-                aria-label="X"
-              >
-                <SiX className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
+            <span
+              aria-hidden
+              className="absolute left-5 h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-white/70 transition-[background-color,scale] duration-300 group-hover:scale-150 group-hover:bg-secondary-400"
+            />
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
+              {link.label}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+);
 
-          <div className="w-full lg:w-1/3 flex justify-between">
-            {/* Capabilities → #services */}
-            <div>
-              <h5 className="mb-4 md:mb-5 lg:mb-6 font-sora text-[0.9rem] md:text-base lg:text-lg font-bold text-slate-900">
-                Capabilities
-              </h5>
-              <ul className="space-y-3 text-[0.75rem] sm:text-[0.8rem] md:text-[0.85rem] lg:text-sm text-slate-600">
-                {[
-                  "Web applications",
-                  "Mobile engineering",
-                  "API architecture",
-                  "Cloud strategy",
-                ].map((label) => (
-                  <li key={label}>
-                    <a
-                      href="#services"
-                      className="transition-colors hover:text-primary-600"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+const Footer: React.FC<{ onSelectIndustry: (id: IndustryId) => void }> = ({
+  onSelectIndustry,
+}) => (
+  <footer className="overflow-hidden bg-ink text-white">
+    <div className="shell pt-12 lg:pt-16">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+        <div className="flex flex-col lg:col-span-7">
+          <img
+            src="/logo-light.webp"
+            alt="APIHub Solutions"
+            width={858}
+            height={291}
+            loading="lazy"
+            className="-ml-2 h-16 w-auto self-start"
+          />
+          <p className="mt-6 max-w-[34rem] font-sora text-base lg:text-lg xl:text-xl font-medium leading-snug tracking-tight text-balance">
+            Smart Software. Seamless Strategy.
+          </p>
 
-            {/* Solutions / explore → #solutions */}
-            <div>
-              <h5 className="mb-4 md:mb-5 lg:mb-6 font-sora text-[0.9rem] md:text-base lg:text-lg font-bold text-slate-900">
-                Solutions
-              </h5>
-              <ul className="space-y-3 text-[0.75rem] sm:text-[0.8rem] md:text-[0.85rem] lg:text-sm text-slate-600">
-                <li>
-                  <a
-                    href="#solutions"
-                    className="transition-colors hover:text-primary-600"
-                  >
-                    Industry solutions overview
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#solutions"
-                    className="transition-colors hover:text-primary-600"
-                  >
-                    Fintech & insurance
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#solutions"
-                    className="transition-colors hover:text-primary-600"
-                  >
-                    Proptech & operations
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#contact"
-                    className="transition-colors hover:text-primary-600"
-                  >
-                    Contact us
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* CTA card — matches Services-style shell */}
-          <div className="rounded-3xl border border-slate-200 bg-slate-50/90 p-4 md:p-5 lg:p-6 shadow-sm backdrop-blur-sm md:max-w-1/3 md:justify-self-end ">
-            <h5 className="mb-2 pl-1.5 font-sora text-[0.9rem] md:text-base lg:text-lg font-bold text-slate-900">
-              Ready to build?
-            </h5>
-            <p className="mb-4 md:mb-5 lg:mb-6 text-[0.75rem] sm:text-[0.8rem] md:text-[0.85rem] lg:text-sm leading-relaxed text-slate-600">
-              Let&apos;s discuss your next technical challenge — we&apos;ll
-              reply within one business day.
-            </p>
-            <button
-              type="button"
-              onClick={openModal}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-600 py-2.5 md:py-3 font-sora text-[0.7rem] sm:text-[0.83rem] md:text-[0.85rem] lg:text-sm font-semibold text-white shadow-lg transition-colors hover:bg-primary-700 shadow-primary-600/50"
-            >
-              Book a consultation
-              <TbArrowRightToArc className="h-4 w-4" aria-hidden />
-            </button>
+          <div className="relative mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-[1.35fr_1.1fr_1fr] lg:mt-auto lg:pt-12">
+            <Route
+              name="Services"
+              className="col-span-2 sm:col-span-1"
+              line="bg-primary-500"
+              station="border-primary-500"
+              links={SERVICES_CATALOG.map((s) => ({
+                label: s.title,
+                href: `#${s.slug}`,
+              }))}
+            />
+            <Route
+              name="Industries"
+              line="bg-secondary-500"
+              station="border-secondary-500"
+              links={INDUSTRIES.map((ind) => ({
+                label: ind.name,
+                href: "#solutions",
+                onClick: () => onSelectIndustry(ind.id),
+              }))}
+            />
+            <Route
+              name="Company"
+              line="bg-[#22b8e6]"
+              station="border-[#22b8e6]"
+              links={company}
+            />
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 lg:gap-8 border-t border-slate-200 pt-4 lg:pt-8 md:flex-row md:items-center">
-          <p className="order-1 text-[0.7rem] sm:text-xs text-slate-500 md:order-1">
-            &copy; {new Date().getFullYear()} APIHub Solutions Ltd. All rights
-            reserved.
-          </p>
-
-          {/* privacy policy link */}
-          <div className="order-2 text-center text-[0.7rem] sm:text-xs text-secondary-600 underline underline-offset-2 font-semibold md:text-right">
-            <a href="#contact" className="hover:text-primary-600">
-              Privacy Policy
+        <div className="relative lg:col-span-5">
+          <NairobiCard />
+          <div className="corner-cut [--cut:var(--color-ink)]">
+            <a href="#top" className="btn btn-white">
+              Back to top
+              <TbArrowUp aria-hidden className="!transform-none" />
             </a>
           </div>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-12 flex flex-col justify-between gap-2 text-sm text-white/70 sm:flex-row lg:mt-14">
+        <p>
+          &copy; {new Date().getFullYear()} APIHub Solutions. All rights
+          reserved.
+        </p>
+      </div>
+
+      
+    </div>
+    {/* Wordmark running off the page; the i is dotted with the logo's node */}
+    <div aria-hidden className="@container mt-6 select-none text-right items-right">
+        <p className="-mt-[0.5em] -mb-[0.2em] -ml-[0.055em] whitespace-nowrap font-sora text-[8.8cqw] font-bold leading-[1] tracking-[-0.055em] text-[#1c2c62]">
+          Ap
+          <span className="relative inline-block">
+            ı
+            <span className="absolute left-[56%] top-[0.055em] h-[0.17em] w-[0.17em] -translate-x-1/2 rounded-full bg-secondary-500" />
+          </span>
+          Hub
+        </p>
+      </div>
+  </footer>
+);
 
 export default Footer;

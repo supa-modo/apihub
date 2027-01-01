@@ -1,13 +1,81 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { TbArrowRightToArc, TbX } from "react-icons/tb";
+import clsx from "clsx";
+import { TbArrowRight, TbCheck, TbX } from "react-icons/tb";
+import FloatingLabelInput from "@/components/ui/FloatingLabelInput";
+import Select from "@/components/ui/Select";
+import Textarea from "@/components/ui/Textarea";
+import { CONTACT } from "@/data/contact";
 import { CONSULTATION_SERVICE_OPTIONS } from "@/data/services";
 import { useConsultationModal } from "@/context/ConsultationModalContext";
 
 const EXIT_ANIMATION_MS = 350;
 
+const SERVICE_OPTIONS = CONSULTATION_SERVICE_OPTIONS.map((s) => ({
+  value: s,
+  label: s,
+}));
+
+type Stop = { label: string; hint: string; value: string };
+
+/** The logo's connector as a live brief: each node lights as its field fills */
+const BriefPath: React.FC<{ stops: Stop[]; sent: boolean }> = ({
+  stops,
+  sent,
+}) => (
+  <ol className="flex sm:block" aria-hidden>
+    {stops.map((stop, i) => {
+      const last = i === stops.length - 1;
+      const lit = last ? sent : Boolean(stop.value);
+      return (
+        <li
+          key={stop.label}
+          className={clsx(
+            "relative sm:flex sm:min-h-[68px] sm:gap-4",
+            last ? "flex-none" : "flex-1 sm:flex-none",
+          )}
+        >
+          {!last && (
+            <span className="absolute left-5 right-0 top-[9px] h-0.5 bg-white/20 sm:bottom-0 sm:left-[9px] sm:right-auto sm:top-5 sm:h-auto sm:w-0.5">
+              <span
+                className={clsx(
+                  "absolute inset-0 origin-left bg-secondary-400 transition-transform duration-500 ease-out sm:origin-top",
+                  lit ? "scale-100" : "scale-x-0 sm:scale-x-100 sm:scale-y-0",
+                )}
+              />
+            </span>
+          )}
+          <span
+            className={clsx(
+              "relative flex h-5 w-5 flex-none items-center justify-center rounded-full border-2 transition-colors duration-300",
+              lit
+                ? "border-secondary-400 bg-secondary-400 text-ink"
+                : "border-white/40 bg-ink text-transparent",
+            )}
+          >
+            <TbCheck className="h-3.5 w-3.5" strokeWidth={3.5} />
+          </span>
+          <span className="hidden min-w-0 flex-1 sm:block">
+            <span className="block text-[0.8125rem] leading-5 text-white/65">
+              {stop.label}
+            </span>
+            <span
+              className={clsx(
+                "block truncate text-[0.9375rem] transition-colors duration-300",
+                lit ? "font-semibold text-white" : "text-white/80",
+              )}
+            >
+              {stop.value || stop.hint}
+            </span>
+          </span>
+        </li>
+      );
+    })}
+  </ol>
+);
+
 const ConsultationModal: React.FC = () => {
-  const { isOpen, closeModal } = useConsultationModal();
+  const { isOpen, initialService, closeModal } = useConsultationModal();
   const titleId = useId();
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
@@ -16,7 +84,11 @@ const ConsultationModal: React.FC = () => {
   const [contact, setContact] = useState("");
   const [service, setService] = useState("");
   const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [website, setWebsite] = useState(""); // spam trap, never shown
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">(
+    "idle",
+  );
+  const sendId = useRef(0);
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isAnimatedOpen, setIsAnimatedOpen] = useState(false);
 
@@ -73,47 +145,68 @@ const ConsultationModal: React.FC = () => {
   }, [isOpen, closeModal]);
 
   useEffect(() => {
-    if (!isOpen) {
-      setSubmitted(false);
+    if (isOpen) {
+      setService(initialService);
+    } else {
+      sendId.current++; // ignore the result of a request still in flight
+      setStatus("idle");
+      setWebsite("");
       setName("");
       setContact("");
       setService("");
       setNotes("");
     }
-  }, [isOpen]);
+  }, [isOpen, initialService]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!service) return;
+    if (!service || status === "sending") return;
 
-    const subject = encodeURIComponent(`Consultation request — ${service}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${name}`,
-        `Email / Phone: ${contact}`,
-        `Service: ${service}`,
-        notes ? `Additional notes: ${notes}` : null,
-        "",
-        "Sent from APIHub Solutions website consultation form.",
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    );
-    window.location.href = `mailto:hello@apihub.co.ke?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-    window.setTimeout(() => {
-      closeModal();
-    }, 2500);
+    const id = ++sendId.current;
+    setStatus("sending");
+    let sent = false;
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, contact, service, notes, website }),
+        signal: AbortSignal.timeout(15000),
+      });
+      // Check the body too: a misrouted request can return a page with status 200
+      sent = res.ok && (await res.json()).ok === true;
+    } catch {
+      sent = false;
+    }
+    if (id === sendId.current) setStatus(sent ? "sent" : "failed");
   };
+
+  const sending = status === "sending";
+  const sent = status === "sent";
+
+  const stops: Stop[] = [
+    { label: "From", hint: "Your name", value: name.trim() },
+    { label: "Reply to", hint: "Email or phone", value: contact.trim() },
+    { label: "Help with", hint: "Choose a service", value: service },
+    {
+      label: "Details",
+      hint: "Optional, but useful",
+      value: notes.trim().replace(/\s+/g, " "),
+    },
+    {
+      label: "APIHub",
+      hint: sending ? "Sending…" : "Replies in one business day",
+      value: sent ? "Received, thank you" : "",
+    },
+  ];
 
   const node = shouldRender ? (
     <div
-      className="fixed inset-0 z-100 flex items-end justify-center p-4 sm:items-center"
+      className="fixed inset-0 z-100 flex items-end justify-center p-3 sm:items-center sm:p-4"
       role="presentation"
     >
       <div
         aria-hidden
-        className={`consultation-modal-backdrop absolute inset-0 backdrop-blur-[2px] bg-slate-900/55 ${
+        className={`consultation-modal-backdrop absolute inset-0 bg-ink/70 backdrop-blur-[3px] ${
           isAnimatedOpen ? "is-open" : ""
         }`}
         onClick={closeModal}
@@ -123,160 +216,168 @@ const ConsultationModal: React.FC = () => {
         role="dialog"
         aria-modal
         aria-labelledby={titleId}
-        className={`consultation-modal-panel font-sora relative z-10  w-full max-w-lg rounded-4xl border border-slate-200 bg-white shadow-2xl shadow-primary-900/10 ${
+        className={`consultation-modal-panel relative z-10 max-h-full w-full max-w-[880px] overflow-y-auto rounded-2xl bg-white text-ink shadow-2xl [scrollbar-width:thin] ${
           isAnimatedOpen ? "is-open" : ""
         }`}
       >
-        <div className="relative overflow-hidden rounded-3xl">
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={closeModal}
-            className="absolute top-4 right-4 z-10 shrink-0 rounded-full border border-slate-200 bg-white p-2 text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
-            aria-label="Close"
-          >
-            <TbX className="h-4 w-4" />
-          </button>
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-primary-50/90 via-white to-secondary-50/40" />
+        <button
+          ref={closeBtnRef}
+          type="button"
+          onClick={closeModal}
+          className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 sm:bg-mist sm:text-ink sm:hover:bg-line"
+          aria-label="Close"
+        >
+          <TbX className="h-5 w-5" />
+        </button>
 
-          <div className="relative px-6 pb-4 pt-6">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 shadow-sm">
-              <span className="h-3.5 w-[0.3rem] rounded-full bg-amber-600" />
-              <span className="font-sora text-[0.7rem] md:text-xs lg:text-sm[0.82rem] font-semibold text-slate-600">
-                Book a consultation
-              </span>
-            </div>
-            <div className="flex items-start justify-between gap-4">
-              <h2
-                id={titleId}
-                className="font-sora text-lg md:text-xl font-extrabold tracking-tight text-slate-900 lg:text-2xl"
-              >
-                Tell us about{" "}
-                <span className="bg-linear-to-r from-primary-700 via-primary-600 to-secondary-600 bg-clip-text text-transparent">
-                  your project
-                </span>
-              </h2>
-            </div>
-            <p className="mt-2 text-[0.75rem] md:text-[0.8rem] lg:text-sm text-slate-600">
-              We&apos;ll reply within one business day. Fields marked * are
-              required.
+        <div className="grid p-2 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          {/* Live brief */}
+          <div className="relative flex flex-col overflow-hidden rounded-[0.6rem] bg-ink p-5 text-white sm:p-7">
+            <svg
+              viewBox="0 0 400 400"
+              fill="none"
+              aria-hidden
+              className="pointer-events-none absolute -bottom-20 -right-24 hidden w-80 text-white/[0.05] sm:block"
+            >
+              <g stroke="currentColor" strokeWidth="30">
+                <path d="M104 96 200 42l96 54" />
+                <path d="M56 158v118l88 51" />
+                <path d="M344 158v118l-88 51" />
+              </g>
+            </svg>
+            <h2
+              id={titleId}
+              className="relative pr-10 font-sora text-[1.375rem] font-semibold leading-tight tracking-tight sm:pr-0 sm:text-[1.625rem]"
+            >
+              Let’s connect the dots on your project
+            </h2>
+            <p className="relative mt-2 text-sm leading-relaxed text-white/75 sm:mb-8">
+              The first 30-minute call is free.
             </p>
+            <div className="relative mt-5 sm:mt-auto">
+              <BriefPath stops={stops} sent={sent} />
+            </div>
           </div>
 
-          <div className="relative px-4 lg:px-6 pb-4 md:pb-6 pt-2">
-            {submitted ? (
-              <div className="rounded-2xl border border-secondary-200 bg-secondary-50/80 px-4 py-6 text-center text-[0.75rem] md:text-[0.8rem] lg:text-sm text-slate-700">
-                <p className="font-semibold text-slate-900">
-                  Opening your email client…
+          {/* Form */}
+          <div className="flex flex-col justify-center px-3 pb-4 pt-6 sm:px-7 sm:py-7">
+            {sent ? (
+              <div role="status" className="panel-in py-6 sm:py-10">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-100 text-secondary-700">
+                  <TbCheck className="h-7 w-7" strokeWidth={2.5} aria-hidden />
+                </span>
+                <p className="mt-5 font-sora text-2xl font-semibold tracking-tight">
+                  Your request has been sent
                 </p>
-                <p className="mt-2 text-slate-600">
-                  If nothing opens, email{" "}
+                <p className="mt-2 leading-relaxed text-body">
+                  Thank you. We’ll reply within one business day. If it’s
+                  urgent, call{" "}
                   <a
-                    href="mailto:hello@apihub.co.ke"
-                    className="font-medium text-primary-600 underline-offset-2 hover:underline"
+                    href={CONTACT.phoneHref}
+                    className="font-semibold text-primary-700 underline underline-offset-4"
                   >
-                    hello@apihub.co.ke
+                    {CONTACT.phone}
                   </a>
+                  .
                 </p>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="btn btn-primary mt-7"
+                >
+                  Done
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label
-                    htmlFor="consult-name"
-                    className="mb-1.5 pl-1.5 block font-sora text-[0.7rem] sm:text-[0.75rem] md:text-[0.8rem] lg:text-[0.85rem] font-semibold text-secondary-700"
-                  >
-                    Full name *
-                  </label>
-                  <input
-                    id="consult-name"
+              <form onSubmit={handleSubmit}>
+                <p className="mb-6 pr-10 font-sora text-lg font-semibold tracking-tight">
+                  Book a consultation
+                </p>
+                <div className="space-y-5">
+                  <FloatingLabelInput
+                    label="Full name"
                     name="name"
-                    type="text"
                     required
+                    maxLength={120}
                     autoComplete="name"
+                    placeholder="Jane Doe"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-[0.75rem] md:text-[0.8rem] lg:text-sm text-slate-900 outline-none transition-shadow focus:border-primary-600 focus:ring-1 focus:ring-primary-500"
-                    placeholder="Jane Doe"
                   />
-                </div>
-                <div>
-                  <label
-                    htmlFor="consult-contact"
-                    className="mb-1.5 pl-1.5 block font-sora text-[0.7rem] sm:text-[0.78rem] md:text-[0.8rem] lg:text-[0.85rem] font-semibold text-secondary-700"
-                  >
-                    Email and/or Phone *
-                  </label>
-                  <input
-                    id="consult-contact"
+                  <FloatingLabelInput
+                    label="Email or phone"
                     name="contact"
-                    type="text"
                     required
-                    autoComplete="email tel"
+                    maxLength={200}
+                    autoComplete="email"
+                    placeholder="you@company.com or +254…"
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
-                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-[0.75rem] md:text-[0.8rem] lg:text-sm text-slate-900 outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-500"
-                    placeholder="you@company.com, +254..."
                   />
-                </div>
-                <div>
-                  <label
-                    htmlFor="consult-service"
-                    className="mb-1.5 pl-1.5 block font-sora text-[0.7rem] sm:text-[0.78rem] md:text-[0.8rem] lg:text-[0.85rem] font-semibold text-secondary-700"
-                  >
-                    Service *
-                  </label>
-                  <select
-                    id="consult-service"
+                  <Select
+                    label="What do you need help with?"
                     name="service"
                     required
+                    placeholder="Choose a service"
+                    options={SERVICE_OPTIONS}
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-[0.75rem] md:text-[0.8rem] lg:text-sm text-slate-900 outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-500"
-                  >
-                    <option value="">Select a service…</option>
-                    {CONSULTATION_SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label
-                    htmlFor="consult-notes"
-                    className="mb-1.5 pl-1.5 block font-sora text-[0.7rem] sm:text-[0.78rem] md:text-[0.8rem] lg:text-[0.85rem] font-semibold text-secondary-700"
-                  >
-                    Additional notes{" "}
-                    <span className="font-normal text-slate-500">
-                      (optional)
-                    </span>
-                  </label>
-                  <textarea
-                    id="consult-notes"
+                  />
+                  <Textarea
+                    label="Anything else we should know?"
+                    labelVariant="floating"
                     name="notes"
-                    rows={2}
+                    maxLength={4000}
+                    placeholder="Goals, timelines, current systems…"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-[0.75rem] md:text-[0.8rem] lg:text-sm text-slate-900 outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-500"
-                    placeholder="Any extra details, goals, timelines, or constraints..."
                   />
                 </div>
 
-                <div className="flex gap-3 pt-2 justify-end">
+                <div hidden>
+                  <label htmlFor="consult-website">Leave this empty</label>
+                  <input
+                    id="consult-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
+                {status === "failed" && (
+                  <p
+                    role="alert"
+                    className="mt-5 rounded-[0.6rem] bg-red-50 px-4 py-3 text-sm text-red-800"
+                  >
+                    We couldn’t send your request. Please try again, or email{" "}
+                    <a
+                      href={`mailto:${CONTACT.email}`}
+                      className="font-semibold underline underline-offset-2"
+                    >
+                      {CONTACT.email}
+                    </a>
+                    .
+                  </p>
+                )}
+
+                <div className="mt-6 flex justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="w-fit rounded-full border border-slate-600 bg-white px-8 py-2 lg:py-2.5 font-sora text-[0.7rem] md:text-[0.83rem] lg:text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50"
+                    className="btn btn-outline btn-sm"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="w-fit flex items-center justify-center gap-2 rounded-full bg-primary-600 px-6 lg:px-8 py-2.5 font-sora text-[0.7rem] md:text-[0.83rem] lg:text-sm font-semibold text-white shadow-lg transition-colors hover:bg-primary-700 active:scale-[0.98]"
+                    disabled={sending}
+                    className="btn btn-primary btn-sm disabled:opacity-70"
                   >
-                    Submit request
-                    <TbArrowRightToArc className="h-5 w-5" aria-hidden />
+                    {sending ? "Sending…" : "Send request"}
+                    <TbArrowRight aria-hidden />
                   </button>
                 </div>
               </form>
