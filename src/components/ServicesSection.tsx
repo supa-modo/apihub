@@ -45,15 +45,15 @@ const ServicesSection: React.FC = () => {
   return (
     <section
       id="services"
-      className="band bg-white"
+      className="py-16 bg-white lg:w-[90rem] mx-auto"
       aria-labelledby="services-heading"
     >
-      <div className="shell">
+      <div className="">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <h2 id="services-heading" className="title lg:col-span-7">
+          <h2 id="services-heading" className="title lg:col-span-6">
             Engineering for operations that cannot rely on guesswork
           </h2>
-          <p className="lead lg:col-span-5">
+          <p className="lead lg:col-span-6">
             We connect payments, customers, teams and data into software shaped
             around measurable work: faster collections, cleaner reconciliation
             and approvals you can trace.

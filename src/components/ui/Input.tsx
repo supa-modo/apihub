@@ -82,7 +82,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             className={clsx(
-              "w-full px-4 py-2 rounded-[0.6rem] border transition-all duration-300 text-base sm:text-sm",
+              "w-full px-4 py-2.5 rounded-[0.6rem] border transition-all duration-300 text-base sm:text-sm",
               "focus:outline-none focus:ring-1 focus:ring-primary-500 focus:border-primary-500",
               "disabled:bg-gray-100 disabled:cursor-not-allowed disabled:text-ink-500",
               "placeholder:text-gray-500 placeholder:font-normal",

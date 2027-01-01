@@ -28,11 +28,13 @@ const LandingPage: React.FC = () => {
         <main>
           <HeroSection />
           <ServicesSection />
-          <ConsultingSection />
           <SolutionsSection active={industry} onChange={setIndustry} />
-          <WhyChooseUs />
-          <ProcessSection />
+          {/* <WhyChooseUs /> */}
+          
+          <ConsultingSection /> 
+
           <TestimonialsSection />
+          <ProcessSection />  
           <FAQSection />
           <CTASection />
         </main>

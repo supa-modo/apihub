@@ -96,20 +96,7 @@ const ConsultingSection: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
-          <p className="lead max-w-2xl">
-            Most clients start with a free 30-minute call. If we are not the
-            right fit, we will say so.
-          </p>
-          <button
-            type="button"
-            onClick={() => openModal()}
-            className="btn btn-outline shrink-0"
-          >
-            Talk through your situation
-            <TbArrowRight aria-hidden />
-          </button>
-        </div>
+      
       </div>
     </section>
   );

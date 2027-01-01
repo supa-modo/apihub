@@ -36,10 +36,10 @@ const ProcessSection: React.FC = () => (
   >
     <div className="shell">
       <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <h2 id="process-heading" className="title lg:col-span-7">
+        <h2 id="process-heading" className="title lg:col-span-5">
           A practical path from idea to dependable software
         </h2>
-        <p className="lead lg:col-span-5">
+        <p className="lead lg:col-span-7">
           Clear scope, visible progress and a disciplined launch. Each stage
           ends with something you can hold us to.
         </p>

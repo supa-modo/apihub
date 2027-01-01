@@ -2,7 +2,6 @@ import React from "react";
 import clsx from "clsx";
 import { TbArrowUp } from "react-icons/tb";
 import NairobiCard from "@/components/NairobiCard";
-import { CONTACT } from "@/data/contact";
 import { INDUSTRIES, type IndustryId } from "@/data/industries";
 import { SERVICES_CATALOG } from "@/data/services";
 
@@ -83,9 +82,8 @@ const Footer: React.FC<{ onSelectIndustry: (id: IndustryId) => void }> = ({
             loading="lazy"
             className="-ml-2 h-16 w-auto self-start"
           />
-          <p className="mt-6 max-w-[34rem] font-sora text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-medium leading-snug tracking-tight text-balance">
-            Software engineering and consulting, connected from Nairobi to the
-            rest of Africa.
+          <p className="mt-6 max-w-[34rem] font-sora text-base lg:text-lg xl:text-xl font-medium leading-snug tracking-tight text-balance">
+            Smart Software. Seamless Strategy.
           </p>
 
           <div className="relative mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-[1.35fr_1.1fr_1fr] lg:mt-auto lg:pt-12">
@@ -134,12 +132,13 @@ const Footer: React.FC<{ onSelectIndustry: (id: IndustryId) => void }> = ({
           &copy; {new Date().getFullYear()} APIHub Solutions. All rights
           reserved.
         </p>
-        <p>{CONTACT.location}</p>
       </div>
 
-      {/* Wordmark running off the page; the i is dotted with the logo's node */}
-      <div aria-hidden className="@container mt-6 select-none">
-        <p className="-mb-[0.3em] -ml-[0.055em] whitespace-nowrap font-sora text-[27.8cqw] font-bold leading-[1] tracking-[-0.055em] text-[#1c2c62]">
+      
+    </div>
+    {/* Wordmark running off the page; the i is dotted with the logo's node */}
+    <div aria-hidden className="@container mt-6 select-none text-right items-right">
+        <p className="-mt-[0.5em] -mb-[0.2em] -ml-[0.055em] whitespace-nowrap font-sora text-[8.8cqw] font-bold leading-[1] tracking-[-0.055em] text-[#1c2c62]">
           Ap
           <span className="relative inline-block">
             ı
@@ -148,7 +147,6 @@ const Footer: React.FC<{ onSelectIndustry: (id: IndustryId) => void }> = ({
           Hub
         </p>
       </div>
-    </div>
   </footer>
 );
 

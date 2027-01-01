@@ -16,13 +16,11 @@ const HeroSection: React.FC = () => {
       <div className="relative lg:min-h-[min(720px,calc(100svh-112px))]">
         <div className="shell relative z-10 flex items-center py-12 md:py-16 lg:min-h-[inherit] lg:py-12">
           <div className="lg:w-[47%]">
-            <h1 className="font-sora text-[clamp(2.125rem,1.3rem+2.9vw,3.5rem)] font-semibold leading-[1.07] tracking-[-0.035em] text-balance">
+            <h1 className="font-sora text-4xl lg:text-5xl font-extrabold leading-[1.07] tracking-[-0.035em] text-balance">
               Software, integrations and payments your business can run on
             </h1>
             <p className="lead mt-6 max-w-[34rem]">
-              APIHub Solutions is a software engineering and consulting company.
-              We plan, build and look after web platforms, mobile apps, APIs and
-              M-Pesa payment systems for businesses in Kenya and across Africa.
+            APIHub designs and builds secure web platforms, mobile apps, API integrations, and payment automation systems for businesses in Kenya and across Africa that need reliable digital operations.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <button

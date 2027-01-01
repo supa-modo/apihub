@@ -42,15 +42,11 @@ const CTASection: React.FC = () => {
       <div className="band shell relative">
         <h2
           id="cta-heading"
-          className="max-w-4xl font-sora text-[clamp(2rem,1.2rem+3.2vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-balance"
+          className="max-w-4xl font-sora text-2xl md:text-3xl lg:text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-balance"
         >
           Bring us the problem. We’ll help you work out what to build.
         </h2>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-          Your first 30-minute strategy call is free and carries no obligation.
-          Share your timeline and current systems, and we will put you in touch
-          with the right engineer sooner.
-        </p>
+       
         <div className="mt-9 flex flex-wrap gap-3">
           <button
             type="button"
@@ -68,7 +64,7 @@ const CTASection: React.FC = () => {
           </a>
         </div>
 
-        <dl className="mt-14 grid gap-x-8 gap-y-6 border-t border-white/30 pt-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        <dl className="mt-6 grid gap-x-8 gap-y-6 border-t border-white/30 pt-6 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4">
           {details.map((d) => (
             <div key={d.label}>
               <dt className="text-[0.9375rem] text-white/80">{d.label}</dt>

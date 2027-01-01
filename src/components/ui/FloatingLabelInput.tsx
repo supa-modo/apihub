@@ -87,7 +87,7 @@ const FloatingLabelInput = forwardRef<
               clsx(describedBy, message && messageId) || undefined
             }
             className={clsx(
-              "peer w-full rounded-[0.6rem] border px-4 py-2 text-base transition-all duration-300 sm:text-sm",
+              "peer w-full rounded-[0.7rem] border px-4 py-2.5 text-base transition-all duration-300 sm:text-sm",
               "focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500",
               "placeholder:font-normal",
               // The placeholder shows only once the label has moved out of its way.
