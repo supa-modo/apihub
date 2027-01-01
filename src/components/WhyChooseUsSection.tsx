@@ -1,97 +1,146 @@
 import React from "react";
 import {
-  TbShieldCheck,
-  TbRocket,
-  TbComponents,
-  TbStackPop,
+  TbBuildingBank,
+  TbCalculator,
+  TbChartBar,
+  TbDeviceMobile,
+  TbFileCheck,
+  TbMessage,
+  TbUsers,
+  TbWallet,
 } from "react-icons/tb";
 
-const WhyChooseUs: React.FC = () => {
-  const reasons = [
-    {
-      icon: <TbStackPop />,
-      title: "Scalable Architecture",
-      desc: "Systems designed to grow from 100 to 10M users without rework.",
-    },
-    {
-      icon: <TbShieldCheck />,
-      title: "Enterprise Security",
-      desc: "SOC 2 & PCI-DSS ready engineering with continuous testing.",
-    },
-    {
-      icon: <TbRocket />,
-      title: "Predictable Delivery",
-      desc: "Agile sprints with bi-weekly demos and transparent costs.",
-    },
-    {
-      icon: <TbComponents />,
-      title: "Modern Tech Stack",
-      desc: "Next.js, Go, Kubernetes, and AI-ready cloud infrastructure.",
-    },
-  ];
+const inputs = [
+  { icon: TbWallet, label: "M-Pesa" },
+  { icon: TbBuildingBank, label: "Bank APIs" },
+  { icon: TbCalculator, label: "Accounting" },
+  { icon: TbMessage, label: "SMS and email" },
+];
 
-  return (
-    <section
-      id="about"
-      className="lg:pt-10 pb-10 md:pb-16 lg:pb-24 bg-white relative overflow-hidden"
-    >
-      <div className="font-sora max-w-screen-2xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-6 md:gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-5">
-            <div className="inline-block px-4 py-1 lg:py-1.5 rounded-full bg-primary-100 border border-primary-600 text-primary-600 text-[0.65rem] sm:text-[0.7rem] md:text-xs font-bold mb-4 md:mb-5 lg:mb-6">
-              Why Choose APIHub
-            </div>
-            <h2 className="text-[1.4rem] sm:text-[1.6rem] md:text-[1.8rem] lg:text-[2rem] font-sora font-extrabold tracking-tight text-slate-900 leading-[1.2]">
-              Not just code. <br />
-              <span className="text-primary-600">Future-proof</span> systems.
-            </h2>
-            <p className="mt-4 lg:mt-6 text-[0.8rem] sm:text-sm md:text-base lg:text-lg text-slate-600 leading-relaxed">
-              We don’t just build software — we engineer digital infrastructure
-              that becomes your unfair competitive advantage built for the
-              future.
-            </p>
-            <div className="mt-10 pt-8 border-t border-dashed border-slate-500">
-              <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-full font-sora bg-slate-900 flex items-center justify-center text-white font-bold italic">
-                  A
-                </div>
-                <div>
-                  <p className="text-[0.8rem] sm:text-sm font-bold font-sora text-slate-900">
-                    Engineering Excellence
-                  </p>
-                  <p className="text-[0.7rem] sm:text-xs text-slate-500">
-                    Standardized across all projects
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+const outputs = [
+  { icon: TbUsers, label: "Client portal" },
+  { icon: TbDeviceMobile, label: "Mobile app" },
+  { icon: TbChartBar, label: "Live reports" },
+  { icon: TbFileCheck, label: "Audit trail" },
+];
 
-          <div className="hidden md:grid lg:col-span-7  grid-cols-1 md:grid-cols-2 gap-4">
-            {reasons.map((reason, i) => (
-              <div
-                key={i}
-                className="p-5 md:p-6 lg:p-7 rounded-4xl border border-primary-200 bg-primary-100/10 hover:bg-white hover:shadow-xl hover:shadow-primary-600/5 transition-all group"
-              >
-                <div className="flex items-center gap-4 mb-3">
-                  {" "}
-                  <div className="h-10 md:h-12 w-10 md:w-12 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center text-primary-600 text-[1.35rem] md:text-2xl group-hover:scale-110 transition-transform">
-                    {reason.icon}
-                  </div>
-                  <h4 className="font-sora font-bold text-[0.9rem] md:text-lg lg:text-xl text-slate-900">
-                    {reason.title}
-                  </h4>
-                </div>
-                <p className="text-slate-600 text-[0.8rem] sm:text-sm leading-relaxed">
-                  {reason.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+const reasons = [
+  {
+    title: "Architecture that leaves room",
+    desc: "Clean APIs and sensible data design, so the next module is an addition and not a rewrite.",
+  },
+  {
+    title: "Security from the first sprint",
+    desc: "Role-based access, rate limits, backups and traceable actions are part of the build, not an extra.",
+  },
+  {
+    title: "Progress you can see",
+    desc: "Working demos at regular intervals, with scope and costs discussed in the open.",
+  },
+  {
+    title: "Proven, modern tools",
+    desc: "Widely used technology that other engineers know, so your system never depends on us alone.",
+  },
+];
+
+/** Row centres, as a % of the diagram height, for four evenly spread chips */
+const ROWS = [12.5, 37.5, 62.5, 87.5];
+
+const Chips: React.FC<{ items: typeof inputs }> = ({ items }) => (
+  <ul className="relative grid grid-rows-4">
+    {items.map(({ icon: Icon, label }) => (
+      <li key={label} className="flex items-center">
+        <span className="flex w-full flex-col items-center gap-1.5 rounded-md border border-line bg-white px-1.5 py-3 text-center text-[0.8125rem] font-semibold leading-tight sm:flex-row sm:gap-3 sm:px-4 sm:py-4 sm:text-left sm:text-[0.9375rem]">
+          <Icon
+            aria-hidden
+            className="h-5 w-5 shrink-0 text-primary-600"
+            strokeWidth={1.7}
+          />
+          {label}
+        </span>
+      </li>
+    ))}
+  </ul>
+);
+
+const Wires: React.FC<{ flip?: boolean }> = ({ flip }) => (
+  <svg
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    fill="none"
+    aria-hidden
+    className={`h-full w-full ${flip ? "-scale-x-100" : ""}`}
+  >
+    {ROWS.map((y, i) => (
+      <path
+        key={y}
+        d={`M0 ${y}H28L72 ${44 + i * 4}H100`}
+        vectorEffect="non-scaling-stroke"
+        strokeWidth={2}
+        className={flip ? "stroke-secondary-500" : "stroke-primary-400"}
+      />
+    ))}
+  </svg>
+);
+
+const WhyChooseUs: React.FC = () => (
+  <section
+    id="about"
+    className="band bg-white"
+    aria-labelledby="about-heading"
+  >
+    <div className="shell">
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <h2 id="about-heading" className="title">
+            One dependable hub, not another tool to log in to
+          </h2>
+          <p className="lead mt-5">
+            Most businesses already have the systems they need. What is missing
+            is the layer between them. We build that layer, so a payment made
+            on a phone shows up in the right account, report and customer
+            record without anyone retyping it.
+          </p>
         </div>
+
+        <figure className="lg:col-span-7">
+          <figcaption className="sr-only">
+            M-Pesa, bank APIs, accounting, SMS and email feed into an APIHub
+            system, which powers a client portal, mobile app, live reports and
+            an audit trail.
+          </figcaption>
+          <div className="grid h-[400px] grid-cols-[minmax(0,1fr)_minmax(0,0.4fr)_88px_minmax(0,0.4fr)_minmax(0,1fr)] sm:h-[420px] sm:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)_140px_minmax(0,0.5fr)_minmax(0,1fr)]">
+            <Chips items={inputs} />
+            <Wires />
+            <div className="flex items-center">
+              <div className="flex aspect-square w-full items-center justify-center [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)] bg-ink">
+                <img
+                  src="/logo31.png"
+                  alt=""
+                  width={209}
+                  height={195}
+                  className="w-[58%]"
+                />
+              </div>
+            </div>
+            <Wires flip />
+            <Chips items={outputs} />
+          </div>
+        </figure>
       </div>
-    </section>
-  );
-};
+
+      <dl className="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        {reasons.map((r) => (
+          <div key={r.title} className="border-t-2 border-ink pt-5">
+            <dt className="font-sora text-lg font-semibold leading-snug tracking-tight">
+              {r.title}
+            </dt>
+            <dd className="mt-2.5 leading-relaxed text-body">{r.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
 
 export default WhyChooseUs;

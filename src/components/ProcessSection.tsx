@@ -1,101 +1,86 @@
 import React from "react";
-import {
-  TbClipboardSearch,
-  TbCodeDots,
-  TbDeviceAnalytics,
-  TbRocket,
-  TbRoute,
-} from "react-icons/tb";
 
 const steps = [
   {
-    num: "01",
-    title: "Discovery & audit",
-    desc: "We map the business process, users, data sources, integrations, risks, and success metrics before writing code.",
-    icon: TbClipboardSearch,
+    title: "Discovery and audit",
+    desc: "We map the process, users, data sources, integrations and risks before writing any code.",
+    output: "Agreed success measures",
   },
   {
-    num: "02",
-    title: "Architecture & scope",
-    desc: "You get the delivery plan: workflows, screens, API contracts, database shape, security controls, and release milestones.",
-    icon: TbRoute,
+    title: "Architecture and scope",
+    desc: "Workflows, screens, API contracts, database design and security controls, set out in one plan.",
+    output: "A delivery plan you approve",
   },
   {
-    num: "03",
     title: "Build in usable releases",
-    desc: "We ship working increments with demos, feedback loops, automated checks, and practical documentation as the system matures.",
-    icon: TbCodeDots,
+    desc: "Working increments with demos, feedback and automated checks, documented as the system grows.",
+    output: "Software you can try early",
   },
   {
-    num: "04",
     title: "Launch with confidence",
-    desc: "Production rollout includes deployment, monitoring, backups, user handover, and checks for the workflows that matter most.",
-    icon: TbRocket,
+    desc: "Deployment, monitoring, backups and user handover, with checks on the workflows that matter most.",
+    output: "A live, monitored system",
   },
   {
-    num: "05",
     title: "Improve from real data",
-    desc: "After launch, we refine performance, reporting, automation, and new modules based on how the team actually uses the product.",
-    icon: TbDeviceAnalytics,
+    desc: "We refine performance, reports and automation based on how your team actually uses the product.",
+    output: "Measured improvements",
   },
 ];
 
-const ProcessSection: React.FC = () => {
-  return (
-    <section
-      id="process"
-      className="bg-white lg:pt-10 pb-24 font-sora"
-      aria-labelledby="process-heading"
-    >
-      <div className="mx-auto max-w-screen-2xl px-4 lg:px-12">
-        <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 lg:mb-12 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            <p className="mb-2 text-[0.8rem] sm:text-sm font-bold text-primary-600">
-              Our Delivery approach
-            </p>
-            <h2
-              id="process-heading"
-              className="text-[1.4rem] sm:text-[1.6rem] md:text-[1.8rem] lg:text-[2rem] font-extrabold leading-tight tracking-tight text-slate-900  xl:text-[2.45rem]"
-            >
-              A practical path from idea to dependable software
-            </h2>
-          </div>
-          <p className="max-w-xl text-[0.8rem] sm:text-sm leading-relaxed text-slate-600 md:text-base">
-            Clear scope, visible progress, and launch discipline matter. This is
-            how we reduce surprises while keeping momentum high.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
-          {steps.map((step) => {
-            const Icon = step.icon;
-
-            return (
-              <article
-                key={step.num}
-                className="relative rounded-3xl border border-slate-200 bg-slate-50/80 p-5 transition-all hover:-translate-y-1 hover:border-primary-200 hover:bg-white hover:shadow-xl hover:shadow-primary-600/5"
-              >
-                <div className="mb-2 md:mb-4 lg:mb-5 flex items-center justify-between">
-                  <span className="font-sora text-2xl sm:text-3xl font-extrabold text-slate-200">
-                    {step.num}
-                  </span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-primary-700 ring-1 ring-slate-200">
-                    <Icon className="h-5 w-5" strokeWidth={1.7} />
-                  </span>
-                </div>
-                <h3 className="text-[0.9rem] sm:text-base font-extrabold leading-tight text-slate-900 lg:text-lg">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-[0.75rem] sm:text-[0.82rem] leading-relaxed text-slate-600">
-                  {step.desc}
-                </p>
-              </article>
-            );
-          })}
-        </div>
+const ProcessSection: React.FC = () => (
+  <section
+    id="process"
+    className="band bg-mist"
+    aria-labelledby="process-heading"
+  >
+    <div className="shell">
+      <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <h2 id="process-heading" className="title lg:col-span-7">
+          A practical path from idea to dependable software
+        </h2>
+        <p className="lead lg:col-span-5">
+          Clear scope, visible progress and a disciplined launch. Each stage
+          ends with something you can hold us to.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <ol className="mt-12 lg:mt-16 lg:grid lg:grid-cols-5">
+        {steps.map((step, i) => {
+          const last = i === steps.length - 1;
+          return (
+            <li
+              key={step.title}
+              className="relative flex flex-col pb-10 pl-14 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-7 lg:pt-16"
+            >
+              {/* Connector: vertical on phones, horizontal on desktop */}
+              {!last && (
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 left-[17px] top-9 w-0.5 bg-primary-300 lg:bottom-auto lg:left-9 lg:right-0 lg:top-[17px] lg:h-0.5 lg:w-auto"
+                />
+              )}
+              <span
+                aria-hidden
+                className={`absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full font-sora text-[0.9375rem] font-semibold text-white ${
+                  last ? "bg-secondary-600" : "bg-primary-600"
+                }`}
+              >
+                {i + 1}
+              </span>
+              <h3 className="pt-1 font-sora text-lg font-semibold leading-snug tracking-tight lg:pt-0">
+                {step.title}
+              </h3>
+              <p className="mt-2.5 leading-relaxed text-body">{step.desc}</p>
+              <p className="mt-4 text-[0.9375rem] font-semibold text-primary-700 lg:mt-auto lg:pt-5">
+                {step.output}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+);
 
 export default ProcessSection;

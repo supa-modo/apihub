@@ -5,10 +5,13 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import type { ServiceTitle } from "@/data/services";
 
 type ConsultationModalContextValue = {
   isOpen: boolean;
-  openModal: () => void;
+  /** Service to preselect in the form, or "" for none */
+  initialService: ServiceTitle | "";
+  openModal: (service?: ServiceTitle) => void;
   closeModal: () => void;
 };
 
@@ -19,13 +22,17 @@ export const ConsultationModalProvider: React.FC<{
   children: React.ReactNode;
 }> = ({ children }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [initialService, setInitialService] = useState<ServiceTitle | "">("");
 
-  const openModal = useCallback(() => setIsOpen(true), []);
+  const openModal = useCallback((service?: ServiceTitle) => {
+    setInitialService(service ?? "");
+    setIsOpen(true);
+  }, []);
   const closeModal = useCallback(() => setIsOpen(false), []);
 
   const value = useMemo(
-    () => ({ isOpen, openModal, closeModal }),
-    [isOpen, openModal, closeModal],
+    () => ({ isOpen, initialService, openModal, closeModal }),
+    [isOpen, initialService, openModal, closeModal],
   );
 
   return (

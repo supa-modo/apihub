@@ -1,215 +1,325 @@
 @import "tailwindcss";
 
-/* Base */
-html {
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-
-body {
-  margin: 0;
-  background-color: #0F172A;
-  color: #F8FAFC;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 @theme {
-    /* Primary Colors - Blue theme for ApiHub Solutions */
-    --color-primary-50: #eff6ff;
-    --color-primary-100: #dbeafe;
-    --color-primary-200: #bfdbfe;
-    --color-primary-300: #93c5fd;
-    --color-primary-400: #60a5fa;
-    --color-primary-500: #3b82f6;
-    --color-primary-600: #2563eb;
-    --color-primary-700: #1d4ed8;
-    --color-primary-800: #1e40af;
-    --color-primary-900: #1e3a8a;
-  
-    /* Secondary Colors - Green for success/positive actions for ApiHub Solutions */
-    --color-secondary-50: #f0fdf4;
-    --color-secondary-100: #dcfce7;
-    --color-secondary-200: #bbf7d0;
-    --color-secondary-300: #86efac;
-    --color-secondary-400: #4ade80;
-    --color-secondary-500: #22c55e;
-    --color-secondary-600: #16a34a;
-    --color-secondary-700: #15803d;
-    --color-secondary-800: #166534;
-    --color-secondary-900: #14532d;
+  /* Brand blue, taken from the logo */
+  --color-primary-50: #eef4ff;
+  --color-primary-100: #dbe7ff;
+  --color-primary-200: #bcd2ff;
+  --color-primary-300: #8fb4ff;
+  --color-primary-400: #5b8fff;
+  --color-primary-500: #2a6cf6;
+  --color-primary-600: #0b57e3;
+  --color-primary-700: #0846ba;
+  --color-primary-800: #0a3a94;
+  --color-primary-900: #0c2f73;
 
-  --font-sans: "Inter", sans-serif;
-  --font-sora: "Sora", serif;
+  /* Logo green: reserved for nodes, ticks and success states */
+  --color-secondary-50: #effbf1;
+  --color-secondary-100: #d8f5dd;
+  --color-secondary-200: #b3eabd;
+  --color-secondary-300: #80d991;
+  --color-secondary-400: #4fc866;
+  --color-secondary-500: #2eb14a;
+  --color-secondary-600: #1f8f3a;
+  --color-secondary-700: #1a7231;
+  --color-secondary-800: #195a2a;
+  --color-secondary-900: #164a25;
 
-  --animate-marquee: marquee 25s linear infinite;
+  /* Logo navy */
+  --color-ink: #0a1430;
+  --color-ink-soft: #16224a;
+  /* Text steps used by the form components in components/ui */
+  --color-ink-300: #a3abbd;
+  --color-ink-500: #5a6480;
+  --color-ink-700: #2a3557;
+  --color-ink-900: #0a1430;
+  --color-body: #47506a;
+  --color-mist: #f4f5f8;
+  --color-line: #dde1ea;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sora: "Sora", "Inter", ui-sans-serif, sans-serif;
+
+  --shadow-panel: 0 18px 36px -12px rgb(10 20 48 / 0.28);
+
   --animate-marquee-slow: marquee 45s linear infinite;
   --animate-marquee-y: marquee-y 42s linear infinite;
 }
 
 @keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
+  to {
     transform: translateX(-50%);
   }
 }
 
 @keyframes marquee-y {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
+  to {
     transform: translateY(-50%);
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+/* The testimonials band keeps its original blue-to-green palette */
+#testimonials {
+  overflow-x: clip; /* its full-width strip ignores the scrollbar */
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-secondary-400: #4ade80;
+  --color-secondary-500: #22c55e;
+  --color-secondary-700: #15803d;
 }
-::-webkit-scrollbar-track {
-  background: #0F172A;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 63px;
+
+    @media (width >= 64rem) {
+      scroll-padding-top: 75px;
+    }
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #fff;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 3px;
+  }
 }
-::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 3px;
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1344px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  .band {
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+
+  .title {
+    font-family: var(--font-sora);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.875rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--color-body);
+    text-wrap: pretty;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 24px;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 200ms,
+      color 200ms,
+      border-color 200ms;
+  }
+
+  .btn-sm {
+    min-height: 38px;
+    padding: 7px 20px;
+    font-size: 0.875rem;
+  }
+
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn:hover svg {
+    transform: translateX(4px);
+  }
+
+  .btn-primary {
+    background: var(--color-primary-600);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-primary-700);
+  }
+
+  .btn-outline {
+    border: 1px solid #b9c0cf;
+    color: var(--color-ink);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .btn-white {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-white:hover {
+    background: var(--color-primary-100);
+  }
+
+  .btn-ghost-light {
+    border: 1px solid rgb(255 255 255 / 0.45);
+    color: #fff;
+  }
+  .btn-ghost-light:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  /* The logo's angled segment, reused as the site's signature edge */
+  .slant-left {
+    clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .slant-corner {
+    clip-path: polygon(0 0, calc(100% - 64px) 0, 100% 110px, 100% 100%, 0 100%);
+  }
+
+  @media (width >= 64rem) {
+    .hero-panel {
+      clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+
+/* Button set into a cut-out corner: the page colour curves into the tile */
+.corner-cut {
+  --r: 22px;
+  --fill: var(--cut, #fff);
+  position: absolute;
+  /* 1px past the edge, so no sliver of the tile shows through */
+  right: -1px;
+  bottom: -1px;
+  padding: 10px 1px 1px 10px;
+  border-top-left-radius: 30px;
+  background: var(--fill);
+}
+.corner-cut::before,
+.corner-cut::after {
+  content: "";
+  position: absolute;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(
+    circle at 0 0,
+    transparent calc(var(--r) - 0.5px),
+    var(--fill) var(--r)
+  );
+}
+.corner-cut::before {
+  right: 0;
+  bottom: 100%;
+}
+.corner-cut::after {
+  right: 100%;
+  bottom: 0;
+}
+
+/* A pulse that travels along a connector */
+.signal {
+  animation: signal 3.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes signal {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.menu-in {
+  animation: menu-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.panel-in {
+  animation: panel-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.faq-item summary {
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-sign {
+  transform: rotate(45deg);
 }
 
 /* Consultation modal animations */
 .consultation-modal-backdrop {
   opacity: 0;
   transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity;
 }
-
 .consultation-modal-backdrop.is-open {
   opacity: 1;
 }
-
 .consultation-modal-panel {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.965);
+  transform: translate3d(0, 24px, 0);
   transition:
-    opacity 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
 }
-
 .consultation-modal-panel.is-open {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-/* Mobile solutions carousel animations */
-.solutions-carousel-track {
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.solutions-carousel-track.is-dragging {
-  transition: none;
-}
-
-.carousel-mobile-card {
-  transform: scale(0.92);
-  opacity: 0.62;
-  filter: brightness(0.74);
-  transition:
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity, filter;
-}
-
-.carousel-mobile-card.is-active {
-  transform: scale(1);
-  opacity: 1;
-  filter: brightness(1);
-}
-
-.carousel-mobile-image {
-  opacity: 0.5;
-  transform: scale(1);
-  transition:
-    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 5.5s linear;
-  will-change: transform, opacity;
-}
-
-.carousel-mobile-card.is-active .carousel-mobile-image {
-  opacity: 0.7;
-  transform: scale(1.06);
-}
-
-.carousel-mobile-overlay {
-  opacity: 0.5;
-  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.carousel-mobile-card.is-active .carousel-mobile-overlay {
-  opacity: 0.9;
-}
-
-.carousel-mobile-content {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
-  transition:
-    opacity 230ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.carousel-mobile-content.is-active {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  pointer-events: auto;
-}
-
-.carousel-mobile-ring {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.carousel-mobile-card.is-active .carousel-mobile-ring {
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 28px 56px -10px rgba(0, 0, 0, 0.55);
-}
-
-.carousel-mobile-dot {
-  width: 8px;
-  opacity: 0.9;
-  transition:
-    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.carousel-mobile-dot.is-active {
-  width: 28px;
-  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .consultation-modal-backdrop,
-  .consultation-modal-panel,
-  .solutions-carousel-track,
-  .carousel-mobile-card,
-  .carousel-mobile-image,
-  .carousel-mobile-overlay,
-  .carousel-mobile-content,
-  .carousel-mobile-ring,
-  .carousel-mobile-dot {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition-duration: 1ms !important;
-    animation-duration: 1ms !important;
   }
 }
