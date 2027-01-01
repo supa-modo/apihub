@@ -1,5 +1,5 @@
 import React from "react";
-import { TbArrowRight, TbCheck } from "react-icons/tb";
+import { TbCheck } from "react-icons/tb";
 import { useConsultationModal } from "@/context/ConsultationModalContext";
 
 const engagements = [
@@ -48,7 +48,7 @@ const engagements = [
 ];
 
 const ConsultingSection: React.FC = () => {
-  const { openModal } = useConsultationModal();
+  // const { openModal } = useConsultationModal();
 
   return (
     <section

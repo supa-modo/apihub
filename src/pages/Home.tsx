@@ -3,7 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
 import ConsultingSection from "@/components/ConsultingSection";
 import SolutionsSection from "@/components/SolutionsSection";
-import WhyChooseUs from "@/components/WhyChooseUsSection";
+// import WhyChooseUs from "@/components/WhyChooseUsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ProcessSection from "@/components/ProcessSection";
 import FAQSection from "@/components/FAQSection";
